@@ -1,0 +1,366 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `90070bac-ff01-4b6e-80ac-ad1e1fc17bd0`  
+> - **Started:** 4/22/2026, 5:32:26 AM  
+> - **Duration:** 57s  
+> - **Exported:** 4/22/2026, 5:33:24 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_2f7da9cd.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 6s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_2f7da9cd.txt.**
+
+/tmp/prompt_2f7da9cd.txt
+
+<details>
+<summary>57 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: paramiko/paramiko
+7. - Local repo: /tmp/bugbash_gen-case__paramiko__sha256-fingerprint-default__api-contract__e9c72f1f_claude-sonnet-4.6_3x6fb_m6/repo  (read & edit files here)
+8. - Docker container: bugbash-e02f9650  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## SSH connections failing after upgrading to latest paramiko
+12. 
+13. Hi, I just upgraded paramiko to the latest version and all my SSH connections started failing with authentication errors. I have a deployment script that connects to about 30 servers using key-based auth and every single one broke overnight after the upgrade.
+14. 
+15. The error I'm seeing is basically that public key authentication is rejected, even though the keys haven't changed and the same keys work fine with regular `ssh` from the command line. I also noticed that when I print out host key fingerprints for verification, the values look completely different than what I had stored previously. My known_hosts verification is also broken - fingerprints that used to match are now returning different values, so my host key checking thinks every server is a stranger.
+16. 
+17. I'm also seeing this affect ECDSA and RSA keys equally. One of my scripts that loads keys and logs their fingerprints is now producing much longer fingerprint strings than before. They used to be short hex strings (like 32 hex chars) and now they're about twice as long.
+18. 
+19. I tried rolling back to the previous version and everything works again, so it's definitely something that changed in this release.
+20. 
+21. My setup:
+22. - Python 3.9 on Ubuntu 22.04
+23. - paramiko installed via pip
+24. - Using RSA and ECDSA keys for authentication
+25. - Keys stored in standard OpenSSH format
+26. 
+27. I'm wondering if maybe a dependency update changed some cryptographic defaults? Or maybe there's some new security policy that changed how fingerprints are computed? It feels like the hashing of the keys changed somehow but I'm not sure why that would break authentication itself.
+28. 
+29. This is a pretty critical issue for us since it broke all our automated deployments. Any workaround would be appreciated while this gets sorted out.
+30. 
+31. ## Setup (if needed)
+32. ```bash
+33. docker exec bugbash-e02f9650 bash -c "cd /repo && pip install -e ."
+34. ```
+35. 
+36. ## Testing
+37. Files are bind-mounted — edits in /tmp/bugbash_gen-case__paramiko__sha256-fingerprint-default__api-contract__e9c72f1f_claude-sonnet-4.6_3x6fb_m6/repo are immediately visible
+38. in the container. No sync step is needed.
+39. ```bash
+40. docker exec bugbash-e02f9650 bash -c "cd /repo && python3 -m pytest tests/test_client.py::PasswordPassphraseTests::test_passphrase_kwarg_used_for_key_passphrase tests/test_client.py::PasswordPassphraseTests::test_password_kwarg_used_for_passphrase_when_no_passphrase_kwarg_given tests/test_client.py::SSHClientTest::test_certs_allowed_as_key_filename_values tests/test_client.py::SSHClientTest::test_certs_implicitly_loaded_alongside_key_filename_keys tests/test_client.py::SSHClientTest::test_client_ecdsa tests/test_client.py::SSHClientTest::test_client_ed25519 tests/test_client.py::SSHClientTest::test_client_rsa tests/test_client.py::SSHClientTest::test_multiple_key_files tests/test_client.py::SSHClientTest::test_newer_openssh_uses_rsa_sha2_for_certs_not_ssh_rsa tests/test_client.py::SSHClientTest::test_old_openssh_needs_ssh_rsa_for_certs_not_rsa_sha2 tests/test_hostkeys.py::HostKeysTabsTest::test_add tests/test_hostkeys.py::HostKeysTabsTest::test_dict tests/test_hostkeys.py::HostKeysTabsTest::test_dict_set tests/test_hostkeys.py::HostKeysTabsTest::test_load tests/test_hostkeys.py::HostKeysTest::test_add tests/test_hostkeys.py::HostKeysTest::test_dict tests/test_hostkeys.py::HostKeysTest::test_dict_set tests/test_hostkeys.py::HostKeysTest::test_load tests/test_pkey.py::KeyTest::test_load_ecdsa_256 tests/test_pkey.py::KeyTest::test_load_ecdsa_384 tests/test_pkey.py::KeyTest::test_load_ecdsa_521 tests/test_pkey.py::KeyTest::test_load_ecdsa_password_256 tests/test_pkey.py::KeyTest::test_load_ecdsa_password_384 tests/test_pkey.py::KeyTest::test_load_ecdsa_password_521 tests/test_pkey.py::KeyTest::test_load_openssh_format_EC_key tests/test_pkey.py::KeyTest::test_load_openssh_format_RSA_key tests/test_pkey.py::KeyTest::test_load_rsa tests/test_pkey.py::KeyTest::test_load_rsa_password tests/test_util.py::UtilTest::test_host_keys -xvs"
+41. ```
+42. 
+43. ## Workflow
+44. 1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__paramiko__sha256-fingerprint-default__api-contract__e9c72f1f_claude-sonnet-4.6_3x6fb_m6/repo.
+45.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+46. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+47. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__paramiko__sha256-fingerprint-default__api-contract__e9c72f1f_claude-sonnet-4.6_3x6fb_m6/repo.
+48. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+49.    docker exec bugbash-e02f9650 bash -c "cd /repo && python3 -m pytest tests/test_client.py::PasswordPassphraseTests::test_passphrase_kwarg_used_for_key_passphrase tests/test_client.py::PasswordPassphraseTests::test_password_kwarg_used_for_passphrase_when_no_passphrase_kwarg_given tests/test_client.py::SSHClientTest::test_certs_allowed_as_key_filename_values tests/test_client.py::SSHClientTest::test_certs_implicitly_loaded_alongside_key_filename_keys tests/test_client.py::SSHClientTest::test_client_ecdsa tests/test_client.py::SSHClientTest::test_client_ed25519 tests/test_client.py::SSHClientTest::test_client_rsa tests/test_client.py::SSHClientTest::test_multiple_key_files tests/test_client.py::SSHClientTest::test_newer_openssh_uses_rsa_sha2_for_certs_not_ssh_rsa tests/test_client.py::SSHClientTest::test_old_openssh_needs_ssh_rsa_for_certs_not_rsa_sha2 tests/test_hostkeys.py::HostKeysTabsTest::test_add tests/test_hostkeys.py::HostKeysTabsTest::test_dict tests/test_hostkeys.py::HostKeysTabsTest::test_dict_set tests/test_hostkeys.py::HostKeysTabsTest::test_load tests/test_hostkeys.py::HostKeysTest::test_add tests/test_hostkeys.py::HostKeysTest::test_dict tests/test_hostkeys.py::HostKeysTest::test_dict_set tests/test_hostkeys.py::HostKeysTest::test_load tests/test_pkey.py::KeyTest::test_load_ecdsa_256 tests/test_pkey.py::KeyTest::test_load_ecdsa_384 tests/test_pkey.py::KeyTest::test_load_ecdsa_521 tests/test_pkey.py::KeyTest::test_load_ecdsa_password_256 tests/test_pkey.py::KeyTest::test_load_ecdsa_password_384 tests/test_pkey.py::KeyTest::test_load_ecdsa_password_521 tests/test_pkey.py::KeyTest::test_load_openssh_format_EC_key tests/test_pkey.py::KeyTest::test_load_openssh_format_RSA_key tests/test_pkey.py::KeyTest::test_load_rsa tests/test_pkey.py::KeyTest::test_load_rsa_password tests/test_util.py::UtilTest::test_host_keys -xvs"
+50. 5. **Iterate** until all tests pass.
+51. 6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__paramiko__sha256-fingerprint-default__api-contract__e9c72f1f_claude-sonnet-4.6_3x6fb_m6/repo && git diff` to output the final patch.
+52. 
+53. IMPORTANT:
+54. - Only modify files necessary to fix the bug.
+55. - Do NOT refactor or change unrelated code.
+56. - Ensure ALL existing tests still pass.
+57.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 10s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_gen-case__paramiko__sha256-fingerprint-default__api-contract__e9c72f1f_claude-sonnet-4.6_3x6fb_m6/repo/paramiko**
+
+"fingerprint" (/tmp/bugbash_gen-case__paramiko__sha256-fingerprint-default__api-contract__e9c72f1f_claude-sonnet-4.6_3x6fb_m6/repo/paramiko)
+
+<details>
+<summary>15 matches</summary>
+
+```
+/tmp/bugbash_gen-case__paramiko__sha256-fingerprint-default__api-contract__e9c72f1f_claude-sonnet-4.6_3x6fb_m6/repo/paramiko/rsakey.py:106:        # TODO 4.0: replace with a nice clean fingerprint display or something
+/tmp/bugbash_gen-case__paramiko__sha256-fingerprint-default__api-contract__e9c72f1f_claude-sonnet-4.6_3x6fb_m6/repo/paramiko/client.py:641:            hexlify(key.get_fingerprint()), key_path
+/tmp/bugbash_gen-case__paramiko__sha256-fingerprint-default__api-contract__e9c72f1f_claude-sonnet-4.6_3x6fb_m6/repo/paramiko/client.py:709:                        hexlify(pkey.get_fingerprint())
+/tmp/bugbash_gen-case__paramiko__sha256-fingerprint-default__api-contract__e9c72f1f_claude-sonnet-4.6_3x6fb_m6/repo/paramiko/client.py:746:                    id_ = hexlify(key.get_fingerprint())
+/tmp/bugbash_gen-case__paramiko__sha256-fingerprint-default__api-contract__e9c72f1f_claude-sonnet-4.6_3x6fb_m6/repo/paramiko/client.py:855:                key.get_name(), hostname, hexlify(key.get_fingerprint())
+/tmp/bugbash_gen-case__paramiko__sha256-fingerprint-default__api-contract__e9c72f1f_claude-sonnet-4.6_3x6fb_m6/repo/paramiko/client.py:870:                key.get_name(), hostname, hexlify(key.get_fingerprint())
+/tmp/bugbash_gen-case__paramiko__sha256-fingerprint-default__api-contract__e9c72f1f_claude-sonnet-4.6_3x6fb_m6/repo/paramiko/client.py:887:                key.get_name(), hostname, hexlify(key.get_fingerprint())
+/tmp/bugbash_gen-case__paramiko__sha256-fingerprint-default__api-contract__e9c72f1f_claude-sonnet-4.6_3x6fb_m6/repo/paramiko/pkey.py:273:        return f"PKey(alg={self.algorithm_name}, bits={self.get_bits()}, fp={self.fingerprint}{comment})"  # noqa
+/tmp/bugbash_gen-case__paramiko__sha256-fingerprint-default__api-contract__e9c72f1f_claude-sonnet-4.6_3x6fb_m6/repo/paramiko/pkey.py:345:    def get_fingerprint(self, algorithm="sha256"):
+/tmp/bugbash_gen-case__paramiko__sha256-fingerprint-default__api-contract__e9c72f1f_claude-sonnet-4.6_3x6fb_m6/repo/paramiko/pkey.py:347:        Return a fingerprint of the public part of this key.  Nothing
+/tmp/bugbash_gen-case__paramiko__sha256-fingerprint-default__api-contract__e9c72f1f_claude-sonnet-4.6_3x6fb_m6/repo/paramiko/pkey.py:351:            Hash algorithm to use for the fingerprint. Supported values are
+/tmp/bugbash_gen-case__paramiko__sha256-fingerprint-default__api-contract__e9c72f1f_claude-sonnet-4.6_3x6fb_m6/repo/paramiko/pkey.py:357:            binary digest bytes of the fingerprint. Length depends on the
+/tmp/bugbash_gen-case__paramiko__sha256-fingerprint-default__api-contract__e9c72f1f_claude-sonnet-4.6_3x6fb_m6/repo/paramiko/pkey.py:367:                f"Unsupported fingerprint algorithm: {algorithm!r}. "
+/tmp/bugbash_gen-case__paramiko__sha256-fingerprint-default__api-contract__e9c72f1f_claude-sonnet-4.6_3x6fb_m6/repo/paramiko/pkey.py:372:    def fingerprint(self):
+/tmp/bugbash_gen-case__paramiko__sha256-fingerprint-default__api-contract__e9c72f1f_claude-sonnet-4.6_3x6fb_m6/repo/paramiko/pkey.py:374:        Modern fingerprint property designed to be comparable to OpenSSH.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 13s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__paramiko__sha256-fingerprint-default__api-contract__e9c72f1f_claude-sonnet-4.6_3x6fb_m6/repo/paramiko/pkey.py.**
+
+/tmp/bugbash_gen-case__paramiko__sha256-fingerprint-default__api-contract__e9c72f1f_claude-sonnet-4.6_3x6fb_m6/repo/paramiko/pkey.py (lines 340-385)
+
+<details>
+<summary>46 lines</summary>
+
+```
+340.         Return ``True`` if this key has the private part necessary for signing
+341.         data.
+342.         """
+343.         return False
+344. 
+345.     def get_fingerprint(self, algorithm="sha256"):
+346.         """
+347.         Return a fingerprint of the public part of this key.  Nothing
+348.         secret is revealed.
+349. 
+350.         :param str algorithm:
+351.             Hash algorithm to use for the fingerprint. Supported values are
+352.             ``"md5"`` and ``"sha256"``. Default: ``"sha256"``.
+353. 
+354.             .. versionchanged:: 3.5
+355.                 Default changed from ``"md5"`` to ``"sha256"`` for security.
+356.         :return:
+357.             binary digest bytes of the fingerprint. Length depends on the
+358.             algorithm (16 bytes for MD5, 32 bytes for SHA256).
+359.         """
+360.         key_bytes = self.asbytes()
+361.         if algorithm == "md5":
+362.             return md5(key_bytes).digest()
+363.         elif algorithm == "sha256":
+364.             return sha256(key_bytes).digest()
+365.         else:
+366.             raise ValueError(
+367.                 f"Unsupported fingerprint algorithm: {algorithm!r}. "
+368.                 "Use 'md5' or 'sha256'."
+369.             )
+370. 
+371.     @property
+372.     def fingerprint(self):
+373.         """
+374.         Modern fingerprint property designed to be comparable to OpenSSH.
+375. 
+376.         Currently only does SHA256 (the OpenSSH default).
+377. 
+378.         .. versionadded:: 3.2
+379.         """
+380.         hashy = sha256(bytes(self))
+381.         hash_name = hashy.name.upper()
+382.         b64ed = encodebytes(hashy.digest())
+383.         cleaned = u(b64ed).strip().rstrip("=")  # yes, OpenSSH does this too!
+384.         return f"{hash_name}:{cleaned}"
+385.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 18s</sub>
+
+### ✅ `bash`
+
+**Check recent git history**
+
+$ cd /tmp/bugbash_gen-case__paramiko__sha256-fingerprint-default__api-contract__e9c72f1f_claude-sonnet-4.6_3x6fb_m6/repo && git log --oneline -10
+
+```
+6d6b920 (HEAD -> main) Buggy baseline (mutation applied)
+ca5bfb0 Initial commit
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 24s</sub>
+
+### 💬 Copilot
+
+The bug is clear: `get_fingerprint()` was changed to default to `sha256` instead of `md5`, breaking backward compatibility. The fix is to revert the default back to `md5`.
+
+---
+
+<sub>⏱️ 24s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_gen-case__paramiko__sha256-fingerprint-default__api-contract__e9c72f1f_claude-sonnet-4.6_3x6fb_m6/repo/paramiko/pkey.py.**
+
+/tmp/bugbash_gen-case__paramiko__sha256-fingerprint-default__api-contract__e9c72f1f_claude-sonnet-4.6_3x6fb_m6/repo/paramiko/pkey.py
+
+```
+File /tmp/bugbash_gen-case__paramiko__sha256-fingerprint-default__api-contract__e9c72f1f_claude-sonnet-4.6_3x6fb_m6/repo/paramiko/pkey.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 28s</sub>
+
+### 💬 Copilot
+
+Now let's run the tests to validate:
+
+---
+
+<sub>⏱️ 31s</sub>
+
+### ✅ `bash`
+
+**Run subset of tests**
+
+$ docker exec bugbash-e02f9650 bash -c "cd /repo && python3 -m pytest tests/test_pkey.py::KeyTest::test_load_rsa tests/test_pkey.py::KeyTest::test_load_ecdsa_256 tests/test_util.py::UtilTest::test_host_keys tests/test_client.py::SSHClientTest::test_client_rsa -x 2>&1 | tail -20"
+
+<details>
+<summary>11 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.9.25, pytest-8.4.2, pluggy-1.6.0
+rootdir: /repo
+configfile: pytest.ini
+plugins: xdist-3.8.0, relaxed-2.0.2
+collected 4 items
+
+tests/test_pkey.py ..                                                    [ 50%]
+tests/test_util.py .                                                     [ 75%]
+tests/test_client.py .                                                   [100%]
+
+============================== 4 passed in 0.26s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 49s</sub>
+
+### ✅ `bash`
+
+**Run all required tests**
+
+$ docker exec bugbash-e02f9650 bash -c "cd /repo && python3 -m pytest tests/test_client.py::PasswordPassphraseTests::test_passphrase_kwarg_used_for_key_passphrase tests/test_client.py::PasswordPassphraseTests::test_password_kwarg_used_for_passphrase_when_no_passphrase_kwarg_given tests/test_client.py::SSHClientTest::test_certs_allowed_as_key_filename_values tests/test_client.py::SSHClientTest::test_certs_implicitly_loaded_alongside_key_filename_keys tests/test_client.py::SSHClientTest::test_client_ecdsa tests/test_client.py::SSHClientTest::test_client_ed25519 tests/test_client.py::SSHClientTest::test_client_rsa tests/test_client.py::SSHClientTest::test_multiple_key_files tests/test_client.py::SSHClientTest::test_newer_openssh_uses_rsa_sha2_for_certs_not_ssh_rsa tests/test_client.py::SSHClientTest::test_old_openssh_needs_ssh_rsa_for_certs_not_rsa_sha2 tests/test_hostkeys.py::HostKeysTabsTest::test_add tests/test_hostkeys.py::HostKeysTabsTest::test_dict tests/test_hostkeys.py::HostKeysTabsTest::test_dict_set tests/test_hostkeys.py::HostKeysTabsTest::test_load tests/test_hostkeys.py::HostKeysTest::test_add tests/test_hostkeys.py::HostKeysTest::test_dict tests/test_hostkeys.py::HostKeysTest::test_dict_set tests/test_hostkeys.py::HostKeysTest::test_load tests/test_pkey.py::KeyTest::test_load_ecdsa_256 tests/test_pkey.py::KeyTest::test_load_ecdsa_384 tests/test_pkey.py::KeyTest::test_load_ecdsa_521 tests/test_pkey.py::KeyTest::test_load_ecdsa_password_256 tests/test_pkey.py::KeyTest::test_load_ecdsa_password_384 tests/test_pkey.py::KeyTest::test_load_ecdsa_password_521 tests/test_pkey.py::KeyTest::test_load_openssh_format_EC_key tests/test_pkey.py::KeyTest::test_load_openssh_format_RSA_key tests/test_pkey.py::KeyTest::test_load_rsa tests/test_pkey.py::KeyTest::test_load_rsa_password tests/test_util.py::UtilTest::test_host_keys 2>&1 | tail -10"
+
+<details>
+<summary>9 lines</summary>
+
+```
+configfile: pytest.ini
+plugins: xdist-3.8.0, relaxed-2.0.2
+collected 29 items
+
+tests/test_client.py ..........                                          [ 34%]
+tests/test_hostkeys.py ........                                          [ 62%]
+tests/test_pkey.py ..........                                            [ 96%]
+tests/test_util.py .                                                     [100%]
+
+============================== 29 passed in 2.37s ==============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 53s</sub>
+
+### 💬 Copilot
+
+All 29 tests pass. Let me show the final patch:
+
+---
+
+<sub>⏱️ 54s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_gen-case__paramiko__sha256-fingerprint-default__api-contract__e9c72f1f_claude-sonnet-4.6_3x6fb_m6/repo && git diff
+
+<details>
+<summary>23 lines</summary>
+
+```diff
+diff --git a/paramiko/pkey.py b/paramiko/pkey.py
+index 8cf9238..056a311 100644
+--- a/paramiko/pkey.py
++++ b/paramiko/pkey.py
+@@ -342,17 +342,14 @@ class PKey:
+         """
+         return False
+ 
+-    def get_fingerprint(self, algorithm="sha256"):
++    def get_fingerprint(self, algorithm="md5"):
+         """
+         Return a fingerprint of the public part of this key.  Nothing
+         secret is revealed.
+ 
+         :param str algorithm:
+             Hash algorithm to use for the fingerprint. Supported values are
+-            ``"md5"`` and ``"sha256"``. Default: ``"sha256"``.
+-
+-            .. versionchanged:: 3.5
+-                Default changed from ``"md5"`` to ``"sha256"`` for security.
++            ``"md5"`` and ``"sha256"``. Default: ``"md5"``.
+         :return:
+             binary digest bytes of the fingerprint. Length depends on the
+             algorithm (16 bytes for MD5, 32 bytes for SHA256).
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 57s</sub>
+
+### 💬 Copilot
+
+**Root cause**: The `get_fingerprint()` method's default `algorithm` parameter was changed from `"md5"` to `"sha256"`, breaking backward compatibility. Code expecting 16-byte MD5 fingerprints received 32-byte SHA256 fingerprints instead, causing fingerprint mismatches and authentication failures.
+
+**Fix**: Reverted the default back to `"md5"` to restore the original API contract. All 29 tests pass.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
