@@ -342,17 +342,18 @@ class PKey:
         """
         return False
 
-    def get_fingerprint(self, algorithm="sha256"):
+    def get_fingerprint(self, algorithm="md5"):
         """
         Return a fingerprint of the public part of this key.  Nothing
         secret is revealed.
 
         :param str algorithm:
             Hash algorithm to use for the fingerprint. Supported values are
-            ``"md5"`` and ``"sha256"``. Default: ``"sha256"``.
+            ``"md5"`` and ``"sha256"``. Default: ``"md5"``.
 
             .. versionchanged:: 3.5
-                Default changed from ``"md5"`` to ``"sha256"`` for security.
+                Added support for SHA256 fingerprints via the ``algorithm``
+                kwarg.
         :return:
             binary digest bytes of the fingerprint. Length depends on the
             algorithm (16 bytes for MD5, 32 bytes for SHA256).
